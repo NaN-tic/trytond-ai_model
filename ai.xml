@@ -108,12 +108,16 @@
             <field name="type">tree</field>
             <field name="name">openrouter_model_list</field>
         </record>
+    </data>
+    <data noupdate="1">
         <record model="ir.cron" id="cron_sync_openrouter_models">
             <field name="active" eval="True"/>
             <field name="interval_number" eval="1"/>
             <field name="interval_type">weeks</field>
             <field name="method">ai.model.openrouter|cron_sync</field>
         </record>
+    </data>
+    <data>
         <record model="ir.action.act_window" id="act_openrouter_model">
             <field name="name">OpenRouter Models</field>
             <field name="res_model">ai.model.openrouter</field>
