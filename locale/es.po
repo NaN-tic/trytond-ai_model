@@ -300,3 +300,71 @@ msgstr "Datos sin procesar"
 msgctxt "view:ai.model.openrouter:"
 msgid "Top Provider"
 msgstr "Proveedor principal"
+
+msgctxt "field:ai.model.cost,cached_input_tokens:"
+msgid "Cached Input Tokens"
+msgstr "Tokens de entrada en caché"
+
+msgctxt "field:ai.model.cost,cost:"
+msgid "Cost"
+msgstr "Coste"
+
+msgctxt "field:ai.model.cost,currency:"
+msgid "Currency"
+msgstr "Moneda"
+
+msgctxt "field:ai.model.cost,duration:"
+msgid "Duration"
+msgstr "Duración"
+
+msgctxt "field:ai.model.cost,input_tokens:"
+msgid "Input Tokens"
+msgstr "Tokens de entrada"
+
+msgctxt "field:ai.model.cost,model:"
+msgid "Model"
+msgstr "Modelo"
+
+msgctxt "field:ai.model.cost,origin:"
+msgid "Origin"
+msgstr "Origen"
+
+msgctxt "field:ai.model.cost,origin_reference:"
+msgid "Origin Reference"
+msgstr "Referencia de origen"
+
+msgctxt "field:ai.model.cost,output_tokens:"
+msgid "Output Tokens"
+msgstr "Tokens de salida"
+
+msgctxt "field:ai.model.cost,parent_origin:"
+msgid "Parent Origin"
+msgstr "Origen superior"
+
+msgctxt "model:ai.model.cost,string:"
+msgid "Ai Model Cost"
+msgstr "Coste del modelo de IA"
+
+msgctxt "model:ir.action,name:act_ai_model_cost"
+msgid "Costs"
+msgstr "Costes"
+
+msgctxt "model:ir.message,text:msg_internal_server_error"
+msgid "Internal Server Error"
+msgstr "Error interno del servidor"
+
+msgctxt "model:ir.message,text:msg_invalid_cost_origin"
+msgid ""
+"Invalid AI cost origin: %(origin)s. Use an allowed model and a saved record "
+"ID."
+msgstr ""
+"El origen del coste de IA no es válido: %(origin)s. Use un modelo permitido "
+"y el identificador de un registro guardado."
+
+msgctxt "model:ir.ui.menu,name:menu_ai"
+msgid "AI"
+msgstr "AI"
+
+msgctxt "model:ir.ui.menu,name:menu_ai_model_cost"
+msgid "Costs"
+msgstr "Costes"
