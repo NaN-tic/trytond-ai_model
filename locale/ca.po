@@ -289,3 +289,71 @@ msgstr "Dades en brut"
 msgctxt "view:ai.model.openrouter:"
 msgid "Top Provider"
 msgstr "Proveïdor principal"
+
+msgctxt "field:ai.model.cost,cached_input_tokens:"
+msgid "Cached Input Tokens"
+msgstr "Tokens d'entrada a la memòria cau"
+
+msgctxt "field:ai.model.cost,cost:"
+msgid "Cost"
+msgstr "Cost"
+
+msgctxt "field:ai.model.cost,currency:"
+msgid "Currency"
+msgstr "Moneda"
+
+msgctxt "field:ai.model.cost,duration:"
+msgid "Duration"
+msgstr "Temps"
+
+msgctxt "field:ai.model.cost,input_tokens:"
+msgid "Input Tokens"
+msgstr "Tokens d'entrada"
+
+msgctxt "field:ai.model.cost,model:"
+msgid "Model"
+msgstr "Model"
+
+msgctxt "field:ai.model.cost,origin:"
+msgid "Origin"
+msgstr "Origen"
+
+msgctxt "field:ai.model.cost,origin_reference:"
+msgid "Origin Reference"
+msgstr "Referència d'origen"
+
+msgctxt "field:ai.model.cost,output_tokens:"
+msgid "Output Tokens"
+msgstr "Tokens de sortida"
+
+msgctxt "field:ai.model.cost,parent_origin:"
+msgid "Parent Origin"
+msgstr "Origen superior"
+
+msgctxt "model:ai.model.cost,string:"
+msgid "Ai Model Cost"
+msgstr "Cost del model d’IA"
+
+msgctxt "model:ir.action,name:act_ai_model_cost"
+msgid "Costs"
+msgstr "Costos"
+
+msgctxt "model:ir.message,text:msg_internal_server_error"
+msgid "Internal Server Error"
+msgstr "Error intern del servidor"
+
+msgctxt "model:ir.message,text:msg_invalid_cost_origin"
+msgid ""
+"Invalid AI cost origin: %(origin)s. Use an allowed model and a saved record "
+"ID."
+msgstr ""
+"L’origen del cost d’IA no és vàlid: %(origin)s. Utilitza un model permès i "
+"l’identificador d’un registre desat."
+
+msgctxt "model:ir.ui.menu,name:menu_ai"
+msgid "AI"
+msgstr "AI"
+
+msgctxt "model:ir.ui.menu,name:menu_ai_model_cost"
+msgid "Costs"
+msgstr "Costos"
