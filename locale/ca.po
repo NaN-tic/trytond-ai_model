@@ -178,6 +178,18 @@ msgctxt "model:ir.message,text:msg_assistant_no_response"
 msgid "AI server returned no response"
 msgstr "El servidor d'IA no ha retornat cap resposta"
 
+msgctxt "model:ir.message,text:msg_assistant_permission_denied"
+msgid "The AI service denied access to this request."
+msgstr "El servei d'IA ha denegat l'accés a aquesta petició."
+
+msgctxt "model:ir.message,text:msg_assistant_rate_limited"
+msgid "The AI service reported a rate or quota limit."
+msgstr "El servei d'IA ha indicat que s'ha arribat al límit de peticions o de quota."
+
+msgctxt "model:ir.message,text:msg_assistant_request_failed"
+msgid "The AI service could not process the request."
+msgstr "El servei d'IA no ha pogut processar la petició."
+
 msgctxt "model:ir.message,text:msg_assistant_unreachable"
 msgid ""
 "The AI service is currently experiencing issues. Please try again in a few "

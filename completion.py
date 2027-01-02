@@ -1,9 +1,10 @@
 import datetime
 import logging
+import re
 import time
 from decimal import Decimal
 
-from openai import APIStatusError, AuthenticationError, PermissionDeniedError
+from openai import APIConnectionError, APIStatusError
 from trytond.i18n import gettext
 from trytond.pool import Pool
 from trytond.transaction import Transaction, without_check_access
@@ -14,6 +15,16 @@ from .ai import DEFAULT_LLM_MODEL
 logger = logging.getLogger(__name__)
 
 MODEL_LOW = DEFAULT_LLM_MODEL
+
+
+class CompletionError(str):
+    """Keep the text/error pair used by callers, with diagnostics for the UI."""
+
+    def __new__(cls, message, details=None, duration=None):
+        error = super().__new__(cls, message)
+        error.details = details
+        error.duration = duration
+        return error
 
 
 def _get_attr_or_key(data, name, default=None):
@@ -180,6 +191,8 @@ def get_completion(model, messages, origin, tools=None, tool_choice=None,
     for retry in range(3):
         try:
             started_at = time.monotonic()
+            if retry == 0:
+                first_attempt = started_at
             logger.info('Calling...')
             request = {
                 'user': user,
@@ -199,20 +212,58 @@ def get_completion(model, messages, origin, tools=None, tool_choice=None,
             if max_tokens is not None:
                 request['max_tokens'] = max_tokens
             response = client.chat.completions.create(**request)
-        except APIStatusError:
-            logger.warning('OpenAI status error.', exc_info=True)
-            return gettext(
-                'ai_model.msg_assistant_authentication_failed'), True
-        except PermissionDeniedError:
-            logger.warning('OpenAI permission error.', exc_info=True)
-            return gettext(
-                'ai_model.msg_assistant_authentication_failed'), True
-        except AuthenticationError:
-            logger.warning('OpenAI authentication error.', exc_info=True)
-            return gettext(
-                'ai_model.msg_assistant_authentication_failed'), True
+        except APIStatusError as error:
+            duration = datetime.timedelta(seconds=time.monotonic() - first_attempt)
+            status = error.status_code
+            details = {
+                'provider': model.provider,
+                'model': model.model_name,
+                'status_code': status,
+                }
+            # The response text and raw upstream metadata may echo credentials
+            # or prompt data. Keep only bounded identifiers from known fields.
+            metadata = _get_attr_or_key(error.body, 'metadata')
+            for key, value in [
+                    ('request_id', error.request_id),
+                    ('code', error.code),
+                    ('type', error.type),
+                    ('upstream_provider', _get_attr_or_key(metadata, 'provider_name')),
+                    ]:
+                if (isinstance(value, str)
+                        and re.fullmatch(r'[A-Za-z0-9_.:/-]{1,128}', value)
+                        and not value.lower().startswith('sk-')):
+                    details[key] = value
+            logger.warning('AI completion failed for %s after %s (%s).',
+                origin, duration, details)
+            if status == 401:
+                message = gettext('ai_model.msg_assistant_authentication_failed')
+            elif status == 403:
+                message = gettext('ai_model.msg_assistant_permission_denied')
+            elif status == 429:
+                message = gettext('ai_model.msg_assistant_rate_limited')
+            elif status >= 500 or status == 408:
+                message = gettext('ai_model.msg_assistant_unreachable')
+            else:
+                message = gettext('ai_model.msg_assistant_request_failed')
+            return CompletionError(
+                f'{message} (HTTP {status})', details, duration), True
         except Exception as error:
-            logger.exception('While getting completion.')
+            if isinstance(error, APIConnectionError):
+                details = {
+                    'provider': model.provider,
+                    'model': model.model_name,
+                    'type': type(error).__name__,
+                    'attempts': retry + 1,
+                    }
+                duration = datetime.timedelta(seconds=time.monotonic() - first_attempt)
+                logger.warning('AI connection failed for %s after %s (%s).',
+                    origin, duration, details)
+                if retry == 2:
+                    return CompletionError(
+                        gettext('ai_model.msg_assistant_unreachable'),
+                        details, duration), True
+            else:
+                logger.exception('While getting completion.')
             if retry < 2:
                 time.sleep(2 ** retry)
                 logger.info(
