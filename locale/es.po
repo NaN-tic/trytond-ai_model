@@ -189,6 +189,18 @@ msgctxt "model:ir.message,text:msg_assistant_no_response"
 msgid "AI server returned no response"
 msgstr "El servidor de IA no devolvió ninguna respuesta."
 
+msgctxt "model:ir.message,text:msg_assistant_permission_denied"
+msgid "The AI service denied access to this request."
+msgstr "El servicio de IA ha denegado el acceso a esta solicitud."
+
+msgctxt "model:ir.message,text:msg_assistant_rate_limited"
+msgid "The AI service reported a rate or quota limit."
+msgstr "El servicio de IA ha indicado que se ha alcanzado el límite de solicitudes o de cuota."
+
+msgctxt "model:ir.message,text:msg_assistant_request_failed"
+msgid "The AI service could not process the request."
+msgstr "El servicio de IA no ha podido procesar la solicitud."
+
 msgctxt "model:ir.message,text:msg_assistant_unreachable"
 msgid ""
 "The AI service is currently experiencing issues. Please try again in a few "
