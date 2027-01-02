@@ -9,6 +9,15 @@
         <record model="ir.message" id="msg_assistant_authentication_failed">
             <field name="text">Authentication with the AI service failed. Please check the API key configuration.</field>
         </record>
+        <record model="ir.message" id="msg_assistant_permission_denied">
+            <field name="text">The AI service denied access to this request.</field>
+        </record>
+        <record model="ir.message" id="msg_assistant_rate_limited">
+            <field name="text">The AI service reported a rate or quota limit.</field>
+        </record>
+        <record model="ir.message" id="msg_assistant_request_failed">
+            <field name="text">The AI service could not process the request.</field>
+        </record>
         <record model="ir.message" id="msg_assistant_no_response">
             <field name="text">AI server returned no response</field>
         </record>
